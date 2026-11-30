@@ -1,0 +1,9 @@
+[component]
+name = "vpn-manager"
+description = "VPN profile and connection management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "network"
+provides = ["vpn-profiles", "vpn-connections"]
+depends = []
+entrypoint = "sigmaos-vpn-manager"
