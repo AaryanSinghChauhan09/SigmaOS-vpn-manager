@@ -46,9 +46,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "profiles" => {
             for p in mgr.list_profiles() {
-                println!("{} [{}] endpoint={} full_tunnel={} kill_switch={} autoconnect={}",
-                    p.name, p.protocol.as_str(), p.endpoint, p.full_tunnel,
-                    p.kill_switch, p.autoconnect);
+                println!(
+                    "{} [{}] endpoint={} full_tunnel={} kill_switch={} autoconnect={}",
+                    p.name,
+                    p.protocol.as_str(),
+                    p.endpoint,
+                    p.full_tunnel,
+                    p.kill_switch,
+                    p.autoconnect
+                );
             }
         }
         "add" => {
@@ -116,7 +122,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             mgr.set_kill_switch(args[2] == "on");
             mgr.save()?;
-            println!("Kill switch {}", if args[2] == "on" { "enabled" } else { "disabled" });
+            println!(
+                "Kill switch {}",
+                if args[2] == "on" {
+                    "enabled"
+                } else {
+                    "disabled"
+                }
+            );
         }
         "path" => println!("{}", state_path().display()),
         _ => {

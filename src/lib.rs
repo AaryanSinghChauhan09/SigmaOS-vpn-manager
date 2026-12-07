@@ -315,8 +315,14 @@ impl VpnManager {
     pub fn status(&self) -> String {
         match &self.state {
             ConnectionState::Disconnected => "disconnected".to_string(),
-            ConnectionState::Connecting => format!("connecting ({})", self.active_profile.as_deref().unwrap_or("?")),
-            ConnectionState::Connected => format!("connected ({})", self.active_profile.as_deref().unwrap_or("?")),
+            ConnectionState::Connecting => format!(
+                "connecting ({})",
+                self.active_profile.as_deref().unwrap_or("?")
+            ),
+            ConnectionState::Connected => format!(
+                "connected ({})",
+                self.active_profile.as_deref().unwrap_or("?")
+            ),
             ConnectionState::Disconnecting => "disconnecting".to_string(),
             ConnectionState::Failed(r) => format!("failed: {}", r),
         }
@@ -375,7 +381,10 @@ mod tests {
         assert_eq!(mgr.active_profile.as_deref(), Some("work"));
 
         // Double connect fails
-        assert!(matches!(mgr.connect("work"), Err(VpnError::AlreadyConnected)));
+        assert!(matches!(
+            mgr.connect("work"),
+            Err(VpnError::AlreadyConnected)
+        ));
 
         mgr.disconnect().unwrap();
         assert_eq!(mgr.state, ConnectionState::Disconnected);
@@ -387,7 +396,10 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("vpn.json");
         let mut mgr = VpnManager::new(path).unwrap();
-        assert!(matches!(mgr.connect("ghost"), Err(VpnError::ProfileNotFound(_))));
+        assert!(matches!(
+            mgr.connect("ghost"),
+            Err(VpnError::ProfileNotFound(_))
+        ));
     }
 
     #[test]
@@ -405,7 +417,10 @@ mod tests {
         let mut mgr = VpnManager::new(path).unwrap();
         mgr.add_profile(profile("work")).unwrap();
         mgr.connect("work").unwrap();
-        assert!(matches!(mgr.remove_profile("work"), Err(VpnError::AlreadyConnected)));
+        assert!(matches!(
+            mgr.remove_profile("work"),
+            Err(VpnError::AlreadyConnected)
+        ));
     }
 
     #[test]
