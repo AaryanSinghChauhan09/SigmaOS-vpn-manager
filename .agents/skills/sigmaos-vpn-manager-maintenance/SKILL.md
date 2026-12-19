@@ -1,6 +1,6 @@
 ---
 name: sigmaos-vpn-manager-maintenance
-description: Maintain SigmaOS-vpn-manager (system): VPN profile and connection management
+description: "Maintain SigmaOS-vpn-manager (system): VPN profile and connection management"
 ---
 
 # SigmaOS-vpn-manager Maintenance & Parity Skill
