@@ -7,3 +7,6 @@ category = "network"
 provides = ["vpn-profiles", "vpn-connections"]
 depends = []
 entrypoint = "sigmaos-vpn-manager"
+
+[maturity]
+status = "implemented"
