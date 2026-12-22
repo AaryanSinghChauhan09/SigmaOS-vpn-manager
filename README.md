@@ -32,5 +32,5 @@ Key material is referenced by path (`key_ref`), never stored inline. Secrets bel
 
 ## See Also
 
-- [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config)
-- [SigmaOS-firewall](https://github.com/AaryanSinghChauhan09/SigmaOS-firewall)
+- [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config) — SigmaOS network configuration for hosts, DNS, and network interfaces
+- [SigmaOS-firewall](https://github.com/AaryanSinghChauhan09/SigmaOS-firewall) — ufw/nftables rule validator and safe-default policy generator for SigmaOS
