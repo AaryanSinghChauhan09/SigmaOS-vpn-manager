@@ -6,7 +6,7 @@ VPN profile and connection management
 
 SigmaOS-vpn-manager is a SigmaOS component. **Category:** network
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-vpn-manager`
 
 **Depends on:** (none)
 

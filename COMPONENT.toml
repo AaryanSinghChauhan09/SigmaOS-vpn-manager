@@ -8,5 +8,9 @@ provides = ["vpn-profiles", "vpn-connections"]
 depends = []
 entrypoint = "sigmaos-vpn-manager"
 
+[contract]
+provides = ["sigmaos-vpn-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"
