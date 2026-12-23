@@ -30,6 +30,13 @@ sigmaos-vpn-manager path
 
 Key material is referenced by path (`key_ref`), never stored inline. Secrets belong in a secret manager or environment, not in this state file.
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config) — SigmaOS network configuration for hosts, DNS, and network interfaces
