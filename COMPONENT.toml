@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "network"
-provides = ["vpn-profiles", "vpn-connections"]
-depends = []
 entrypoint = "sigmaos-vpn-manager"
 
 [contract]
-provides = ["sigmaos-vpn-manager"]
+provides = ["sigmaos-vpn-manager", "vpn-profiles", "vpn-connections"]
 depends_on = []
 
 [maturity]
